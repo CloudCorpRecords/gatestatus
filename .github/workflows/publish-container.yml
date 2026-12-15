@@ -1,4 +1,4 @@
-# Build and push the cleanread container image to GHCR, then smoke test it.
+# Build and push the gatestatus container image to GHCR, then smoke test it.
 name: Publish container (GHCR)
 
 on:
@@ -14,7 +14,7 @@ jobs:
   build-push-test:
     runs-on: ubuntu-latest
     env:
-      IMAGE: ghcr.io/cloudcorprecords/cleanread
+      IMAGE: ghcr.io/cloudcorprecords/gatestatus
     steps:
       - uses: actions/checkout@v4
 
@@ -62,7 +62,7 @@ jobs:
           name = d['result']['serverInfo']['name']
           version = d['result']['serverInfo'].get('version')
           print("MCP initialize OK: serverInfo.name=" + name + " version=" + str(version))
-          assert name and 'cleanread' in name.lower(), "unexpected server name: " + str(name)
+          assert name and 'gatestatus' in name.lower(), "unexpected server name: " + str(name)
           EOF
 
           # 2. CLI still reachable: an unknown command prints usage and exits 2
